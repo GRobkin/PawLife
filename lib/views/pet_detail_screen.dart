@@ -468,62 +468,51 @@ class _PetDetailScreenState extends State<PetDetailScreen>
 
     return Column(
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: AparecerAlEntrar(
-                  indice: 1,
-                  child: _Estadistica(
-                    icono: Icons.monitor_weight_outlined,
-                    rotulo: t.cellWeight,
-                    valor: peso == null ? '—' : _formatearKg(peso.valorKg),
-                    unidad: peso == null ? null : 'kg',
-                    detalle: peso == null
-                        ? t.noRecord
-                        : t.measuredWhen(_haceCuanto(peso.fecha)),
-                    onTap: _abrirPesos,
-                  ),
-                ),
+        _FilaDeCifras(
+          cifras: [
+            AparecerAlEntrar(
+              indice: 1,
+              child: _Estadistica(
+                icono: Icons.monitor_weight_outlined,
+                rotulo: t.cellWeight,
+                valor: peso == null ? '—' : _formatearKg(peso.valorKg),
+                unidad: peso == null ? null : 'kg',
+                detalle: peso == null
+                    ? t.noRecord
+                    : t.measuredWhen(_haceCuanto(peso.fecha)),
+                onTap: _abrirPesos,
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: AparecerAlEntrar(
-                  indice: 2,
-                  child: _Estadistica(
-                    icono: Icons.directions_walk,
-                    rotulo: t.metricLastWalk,
-                    valor: paseo == null
-                        ? '—'
-                        : (paseo.distanciaMetros / 1000).toStringAsFixed(1),
-                    unidad: paseo == null ? null : 'km',
-                    detalle: paseo == null
-                        ? t.noWalks
-                        : _haceCuanto(paseo.fechaInicio),
-                    onTap: () => _tabs.animateTo(4),
-                  ),
-                ),
+            ),
+            AparecerAlEntrar(
+              indice: 2,
+              child: _Estadistica(
+                icono: Icons.directions_walk,
+                rotulo: t.metricLastWalk,
+                valor: paseo == null
+                    ? '—'
+                    : (paseo.distanciaMetros / 1000).toStringAsFixed(1),
+                unidad: paseo == null ? null : 'km',
+                detalle: paseo == null
+                    ? t.noWalks
+                    : _haceCuanto(paseo.fechaInicio),
+                onTap: () => _tabs.animateTo(4),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: AparecerAlEntrar(
-                  indice: 3,
-                  child: _Estadistica(
-                    icono: Icons.event_outlined,
-                    rotulo: t.metricNextVet,
-                    valor: _proximaVisita == null
-                        ? '—'
-                        : local.formatShortMonthDay(_proximaVisita!),
-                    detalle: _proximaVisita == null
-                        ? t.notScheduled
-                        : local.formatYear(_proximaVisita!),
-                    onTap: _abrirVisitas,
-                  ),
-                ),
+            ),
+            AparecerAlEntrar(
+              indice: 3,
+              child: _Estadistica(
+                icono: Icons.event_outlined,
+                rotulo: t.metricNextVet,
+                valor: _proximaVisita == null
+                    ? '—'
+                    : local.formatShortMonthDay(_proximaVisita!),
+                detalle: _proximaVisita == null
+                    ? t.notScheduled
+                    : local.formatYear(_proximaVisita!),
+                onTap: _abrirVisitas,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 14),
         AparecerAlEntrar(
@@ -1162,6 +1151,50 @@ class _PortadaVacia extends StatelessWidget {
   }
 }
 
+/// Las tres cifras de la ficha: en columnas cuando sus palabras entran
+/// enteras y apiladas cuando no (pantalla angosta o texto grande).
+class _FilaDeCifras extends StatelessWidget {
+  const _FilaDeCifras({required this.cifras});
+
+  final List<Widget> cifras;
+
+  /// Ancho por tarjeta, con el texto al 100 %, para que ninguna palabra de los
+  /// rótulos se parta.
+  static const _anchoMinimo = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final factor = MediaQuery.textScalerOf(context).scale(11) / 11;
+    return LayoutBuilder(
+      builder: (context, limites) {
+        final porTarjeta = (limites.maxWidth - 20) / cifras.length;
+        if (porTarjeta < _anchoMinimo * factor) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, cifra) in cifras.indexed) ...[
+                if (i > 0) const SizedBox(height: 10),
+                cifra,
+              ],
+            ],
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, cifra) in cifras.indexed) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(child: cifra),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// Cifra compacta y tocable: icono, valor grande, unidad y detalle.
 class _Estadistica extends StatelessWidget {
   const _Estadistica({
@@ -1235,8 +1268,6 @@ class _Estadistica extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   rotulo,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1247,8 +1278,6 @@ class _Estadistica extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   detalle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11, color: context.textoTenue),
                 ),
               ],
