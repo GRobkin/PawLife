@@ -1090,5 +1090,10 @@
       }
     }
   },
-  "streakFreeLimit": "Plan gratis: se cuentan los últimos 7 días."
+  "streakFreeLimit": "Plan gratis: se cuentan los últimos 7 días.",
+  "walkNotificationTitle": "Paseo en curso",
+  "walkNotificationBody": "PawLife está registrando tu ruta",
+  "walkNotificationRecording": "Registrando el recorrido del paseo",
+  "walkNotificationChannelDescription": "Se muestra mientras PawLife está registrando un paseo.",
+  "googleNoAccount": "No hay ninguna cuenta de Google en este dispositivo. Agregá una en Ajustes o entrá con tu correo."
 }

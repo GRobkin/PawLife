@@ -2141,4 +2141,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get streakFreeLimit => 'Free plan: the last 7 days are counted.';
+
+  @override
+  String get walkNotificationTitle => 'Walk in progress';
+
+  @override
+  String get walkNotificationBody => 'PawLife is recording your route';
+
+  @override
+  String get walkNotificationRecording => 'Recording your walk';
+
+  @override
+  String get walkNotificationChannelDescription =>
+      'Shown while PawLife is recording a walk.';
+
+  @override
+  String get googleNoAccount =>
+      'There’s no Google account on this device. Add one in Settings or sign in with your email.';
 }

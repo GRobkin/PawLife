@@ -476,6 +476,15 @@ class AuthService {
 
   @visibleForTesting
   static AuthException traducirGoogle(GoogleSignInException e) {
+    final description = e.description?.toLowerCase() ?? '';
+    if (description.contains('no credential available') ||
+        description.contains('no credentials available')) {
+      return const AuthException(
+        'No hay ninguna cuenta de Google en este dispositivo. '
+        'Agregá una en Ajustes o entrá con tu correo.',
+        code: 'google-no-account',
+      );
+    }
     if (e.code == GoogleSignInExceptionCode.canceled &&
         !_canceladoPorLaPersona(e)) {
       return AuthException(e.description ?? '', code: 'google-rejected');

@@ -18,6 +18,8 @@ import 'dart:async';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:geolocator/geolocator.dart';
 
+const walkNotificationRecordingKey = 'walkNotificationRecording';
+
 // El callback SIEMPRE tiene que ser una función top-level o estática
 // (no un método de instancia), porque se ejecuta en el isolate del
 // servicio, que arranca "desde cero" sin el resto de tu app.
@@ -31,6 +33,9 @@ class WalkTaskHandler extends TaskHandler {
 
   @override
   Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
+    final recordingText = await FlutterForegroundTask.getData<String>(
+      key: walkNotificationRecordingKey,
+    );
     const settings = LocationSettings(
       accuracy: LocationAccuracy.high,
       distanceFilter: 5, // mismos 5 metros que usábamos antes
@@ -39,9 +44,11 @@ class WalkTaskHandler extends TaskHandler {
     _positionSub = Geolocator.getPositionStream(locationSettings: settings)
         .listen((position) {
           // No mostrar coordenadas en la pantalla bloqueada.
-          FlutterForegroundTask.updateService(
-            notificationText: 'Registrando el recorrido del paseo',
-          );
+          if (recordingText != null) {
+            FlutterForegroundTask.updateService(
+              notificationText: recordingText,
+            );
+          }
 
           FlutterForegroundTask.sendDataToMain({
             'lat': position.latitude,

@@ -1,0 +1,3 @@
+"NSLocationWhenInUseUsageDescription" = "PawLife needs your location to record your walk.";
+"NSCameraUsageDescription" = "PawLife uses the camera to save a photo of your pet or your walk.";
+"NSPhotoLibraryUsageDescription" = "PawLife lets you choose a photo of your pet from your library.";

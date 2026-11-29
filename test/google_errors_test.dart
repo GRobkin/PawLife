@@ -48,6 +48,18 @@ void main() {
   tearDown(ErrorLog.clear);
 
   group('traducirGoogle', () {
+    test('sin credenciales devuelve el código de cuenta ausente', () {
+      final error = AuthService.traducirGoogle(
+        const GoogleSignInException(
+          code: GoogleSignInExceptionCode.unknownError,
+          description: 'No credential available: No credentials available',
+        ),
+      );
+
+      expect(error.code, 'google-no-account');
+      expect(error.message, isNot(contains('No credential available')));
+    });
+
     test('cerrar el selector es una cancelación y se calla', () {
       final error = AuthService.traducirGoogle(
         const GoogleSignInException(
@@ -95,6 +107,33 @@ void main() {
   });
 
   group('entrarConGoogle', () {
+    const mensajesSinCuenta = {
+      'es': 'No hay ninguna cuenta de Google en este dispositivo. Agregá una en Ajustes o entrá con tu correo.',
+      'en': 'There’s no Google account on this device. Add one in Settings or sign in with your email.',
+      'pt': 'Não há nenhuma conta do Google neste dispositivo. Adicione uma em Configurações ou entre com seu e-mail.',
+    };
+    for (final entrada in mensajesSinCuenta.entries) {
+      testWidgets('muestra el mensaje sin cuenta en ${entrada.key}', (
+        tester,
+      ) async {
+        final texto = await _pulsarGoogle(
+          tester,
+          _AuthFalsa(
+            () async => throw AuthService.traducirGoogle(
+              const GoogleSignInException(
+                code: GoogleSignInExceptionCode.unknownError,
+                description:
+                    'No credential available: No credentials available',
+              ),
+            ),
+          ),
+          idioma: Locale(entrada.key),
+        );
+
+        expect(texto, entrada.value);
+      });
+    }
+
     testWidgets('si el rechazo de Google llega, se muestra con su detalle', (
       tester,
     ) async {

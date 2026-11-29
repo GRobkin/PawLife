@@ -39,6 +39,7 @@ String authErrorText(AppLocalizations t, AuthException e) => switch (e.code) {
   'signup-failed' => t.authSignupFailed,
   'signin-failed' => t.authSigninFailed,
   'google-signin-failed' => t.authGoogleSigninFailed,
+  'google-no-account' => t.googleNoAccount,
   'google-unavailable' => t.authGoogleUnavailable,
   'push-disconnect' => t.authPushDisconnect,
   'google-interrupted' => t.googleInterrupted,

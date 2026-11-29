@@ -3759,6 +3759,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Plan gratis: se cuentan los últimos 7 días.'**
   String get streakFreeLimit;
+
+  /// No description provided for @walkNotificationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Paseo en curso'**
+  String get walkNotificationTitle;
+
+  /// No description provided for @walkNotificationBody.
+  ///
+  /// In es, this message translates to:
+  /// **'PawLife está registrando tu ruta'**
+  String get walkNotificationBody;
+
+  /// No description provided for @walkNotificationRecording.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrando el recorrido del paseo'**
+  String get walkNotificationRecording;
+
+  /// No description provided for @walkNotificationChannelDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Se muestra mientras PawLife está registrando un paseo.'**
+  String get walkNotificationChannelDescription;
+
+  /// No description provided for @googleNoAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ninguna cuenta de Google en este dispositivo. Agregá una en Ajustes o entrá con tu correo.'**
+  String get googleNoAccount;
 }
 
 class _AppLocalizationsDelegate

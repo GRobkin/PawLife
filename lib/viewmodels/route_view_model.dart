@@ -15,6 +15,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../l10n/active_locale.dart';
+import '../l10n/app_localizations.dart';
 import '../models/route_point.dart';
 import '../services/gps_point_filter.dart';
 import '../services/location_service.dart';
@@ -122,17 +124,26 @@ class RouteViewModel extends ChangeNotifier {
   Future<void> startWalk() async {
     _comenzarSesion();
     await _requestForegroundServicePermissions();
-    _initForegroundService();
+    final textos = ActiveLocale.strings;
+    _initForegroundService(textos);
+    await FlutterForegroundTask.saveData(
+      key: walkNotificationRecordingKey,
+      value: textos.walkNotificationRecording,
+    );
 
     FlutterForegroundTask.addTaskDataCallback(_onTaskData);
 
     if (await FlutterForegroundTask.isRunningService) {
+      await FlutterForegroundTask.updateService(
+        notificationTitle: textos.walkNotificationTitle,
+        notificationText: textos.walkNotificationBody,
+      );
       await FlutterForegroundTask.restartService();
     } else {
       await FlutterForegroundTask.startService(
         serviceId: 256,
-        notificationTitle: 'Paseo en curso',
-        notificationText: 'PawLife está registrando tu ruta',
+        notificationTitle: textos.walkNotificationTitle,
+        notificationText: textos.walkNotificationBody,
         callback: startWalkTrackingCallback,
       );
     }
@@ -310,13 +321,12 @@ class RouteViewModel extends ChangeNotifier {
     }
   }
 
-  void _initForegroundService() {
+  void _initForegroundService(AppLocalizations textos) {
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
         channelId: 'pawlife_walk_channel',
-        channelName: 'Paseo en curso',
-        channelDescription:
-            'Se muestra mientras PawLife está registrando un paseo.',
+        channelName: textos.walkNotificationTitle,
+        channelDescription: textos.walkNotificationChannelDescription,
         onlyAlertOnce: true,
       ),
       iosNotificationOptions: const IOSNotificationOptions(),
