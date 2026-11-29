@@ -9,7 +9,7 @@
 #   ANDROID_KEYSTORE_PASSWORD
 #   ANDROID_KEY_ALIAS
 #   ANDROID_KEY_PASSWORD
-# Sin ellos el APK se firma con la clave de depuración y NO sirve para publicar.
+# Sin ellos el workflow se detiene y no publica nada.
 
 name: Release APK
 
@@ -105,4 +105,4 @@ jobs:
         run: |
           gh release create "${{ github.ref_name }}" PawLife.apk PawLife.apk.sha256 \
             --latest --title "PawLife ${{ github.ref_name }}" \
-            --notes "App de prueba para Android. Bajá PawLife.apk en el teléfono, abrilo y aceptá instalar. Firmado con clave de depuración."
+            --notes "App de prueba para Android. Bajá PawLife.apk en el teléfono, abrilo y aceptá instalar. Firmado con la clave propia del proyecto. Si tenés instalada una versión anterior a la beta 5, desinstalala antes."
