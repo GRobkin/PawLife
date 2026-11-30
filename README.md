@@ -63,7 +63,7 @@ Firestore. O Firebase fica no app apenas para **autenticar** a pessoa.
 - Resumo ao final, com foto durante o passeio e histórico de todos os passeios.
 - **Cartão do passeio em PNG** para compartilhar, em quatro estilos: *Bosque*, *Menta*, *Cifras* e *Candy*.
 
-**Premium**
+**Premium**  
 - Banner na tela inicial que leva à tela de assinatura.
 - Plano gratuito com limites (2 pets, 5 tarefas pendentes, 7 dias de histórico, 1 estilo de cartão);
   Premium libera tudo. Os limites são aplicados pelo servidor.
