@@ -1321,6 +1321,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorStripTitle => 'Something went wrong';
 
   @override
+  String get errorStripMessage =>
+      'Try again. If it keeps happening, close and reopen the app.';
+
+  @override
   String get errorStripClose => 'Close';
 
   @override

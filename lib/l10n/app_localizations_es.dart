@@ -1332,6 +1332,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorStripTitle => 'Algo falló';
 
   @override
+  String get errorStripMessage =>
+      'Volvé a intentarlo. Si vuelve a pasar, cerrá y abrí la app.';
+
+  @override
   String get errorStripClose => 'Cerrar';
 
   @override

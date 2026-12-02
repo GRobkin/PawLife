@@ -1,17 +1,13 @@
 // services/error_log.dart
 //
-// Guarda el último error inesperado para enseñarlo en pantalla. En un APK de
-// prueba, un fallo que no llega a ninguna pantalla (por ejemplo, algo que
-// revienta al abrir la sesión) dejaba la app "sin hacer nada" y sin pista de
-// la causa. Con esto el motivo queda a la vista y se puede copiar o mandar en
-// una captura.
+// Guarda el último error inesperado para diagnóstico y activa el aviso global.
 
 import 'package:flutter/foundation.dart';
 
 class ErrorLog {
   ErrorLog._();
 
-  /// Texto corto del último error, o null si no hay ninguno que mostrar.
+  /// Detalle técnico del último error, o null si no hay ningún error activo.
   static final ValueNotifier<String?> last = ValueNotifier<String?>(null);
 
   static const int _maxLength = 400;
@@ -25,9 +21,11 @@ class ErrorLog {
     }
     final donde = contexto == null ? '' : '[$contexto] ';
     last.value = '$donde$tipo: $detalle';
-    debugPrint('ErrorLog $donde$tipo: $detalle');
-    if (stack != null) {
-      debugPrint(stack.toString().split('\n').take(6).join('\n'));
+    if (kDebugMode) {
+      debugPrint('ErrorLog $donde$tipo: $detalle');
+      if (stack != null) {
+        debugPrint(stack.toString().split('\n').take(6).join('\n'));
+      }
     }
   }
 

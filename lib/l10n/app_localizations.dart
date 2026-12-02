@@ -2356,6 +2356,12 @@ abstract class AppLocalizations {
   /// **'Algo falló'**
   String get errorStripTitle;
 
+  /// Mensaje de recuperación en la franja de errores inesperados.
+  ///
+  /// In es, this message translates to:
+  /// **'Volvé a intentarlo. Si vuelve a pasar, cerrá y abrí la app.'**
+  String get errorStripMessage;
+
   /// No description provided for @errorStripClose.
   ///
   /// In es, this message translates to:

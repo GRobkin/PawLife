@@ -376,6 +376,7 @@
   "authTimeout": "The server didn't respond in time. Check your connection and try again.",
   "googleRejected": "Google rejected the sign-in from this app. This usually means the APK is signed with a key that isn't registered in Firebase, or there is no connection.",
   "errorStripTitle": "Something went wrong",
+  "errorStripMessage": "Try again. If it keeps happening, close and reopen the app.",
   "errorStripClose": "Close",
   "googleInterrupted": "Google sign-in was interrupted. Try again.",
   "googleUiUnavailable": "Couldn't open the Google dialog.",

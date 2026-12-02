@@ -202,8 +202,7 @@ class _MaxWidth extends StatelessWidget {
   }
 }
 
-/// Franja con el último error inesperado. Sin ella, un fallo que no llega a
-/// ninguna pantalla deja la app "sin hacer nada" y sin pista de la causa.
+/// Avisa cuando un error inesperado no llega a ninguna pantalla.
 class _FranjaError extends StatelessWidget {
   const _FranjaError();
 
@@ -211,8 +210,8 @@ class _FranjaError extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<String?>(
       valueListenable: ErrorLog.last,
-      builder: (context, texto, _) {
-        if (texto == null) return const SizedBox.shrink();
+      builder: (context, error, _) {
+        if (error == null) return const SizedBox.shrink();
         final t = AppLocalizations.of(context);
         return Material(
           color: const Color(0xFF7A1F1F),
@@ -237,7 +236,7 @@ class _FranjaError extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         SelectableText(
-                          texto,
+                          t.errorStripMessage,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 12,

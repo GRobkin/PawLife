@@ -726,6 +726,10 @@
   "authTimeout": "El servidor no respondió a tiempo. Revisá la conexión e intentá otra vez.",
   "googleRejected": "Google rechazó el acceso desde esta app. Suele pasar si este APK está firmado con una clave que no está registrada en Firebase, o si no hay conexión.",
   "errorStripTitle": "Algo falló",
+  "errorStripMessage": "Volvé a intentarlo. Si vuelve a pasar, cerrá y abrí la app.",
+  "@errorStripMessage": {
+    "description": "Mensaje de recuperación en la franja de errores inesperados."
+  },
   "errorStripClose": "Cerrar",
   "googleInterrupted": "El acceso con Google se interrumpió. Probá de nuevo.",
   "googleUiUnavailable": "No se pudo abrir el diálogo de Google.",

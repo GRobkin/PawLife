@@ -1331,6 +1331,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get errorStripTitle => 'Algo deu errado';
 
   @override
+  String get errorStripMessage =>
+      'Tente novamente. Se o problema continuar, feche e abra o app.';
+
+  @override
   String get errorStripClose => 'Fechar';
 
   @override
