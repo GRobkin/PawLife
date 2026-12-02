@@ -13,7 +13,10 @@
     <application
         android:label="PawLife"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules">
 
         <!-- Avisos push con la app cerrada: huella como icono, verde de marca y
              el mismo canal que usan los avisos locales. -->
