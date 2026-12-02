@@ -48,6 +48,50 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:445417300823:android:00bda2aa0c330ac6565412",
+        "android_client_info": {
+          "package_name": "uy.pawlife.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "445417300823-fkmoto3hl4a2366agknjuh99qmg686ni.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "uy.pawlife.app",
+            "certificate_hash": "37771a640ff6939109c5345a199e4a89740733f5"
+          }
+        },
+        {
+          "client_id": "445417300823-69pu87c6bljhonsslg1ihr9fvh0o383a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCZ6UdJZfkEPm8Vb-XQaKADK2pQqfgpM0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "445417300823-69pu87c6bljhonsslg1ihr9fvh0o383a.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "445417300823-gu7tlii0kl8iitg0mglo856a31a0pvfg.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.flutterApplication1"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

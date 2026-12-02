@@ -52,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBCZ6UdJZfkEPm8Vb-XQaKADK2pQqfgpM0',
-    appId: '1:445417300823:android:7f7cfa9333148cca565412',
+    appId: '1:445417300823:android:00bda2aa0c330ac6565412',
     messagingSenderId: '445417300823',
     projectId: 'pawlife-84d14',
     storageBucket: 'pawlife-84d14.firebasestorage.app',
